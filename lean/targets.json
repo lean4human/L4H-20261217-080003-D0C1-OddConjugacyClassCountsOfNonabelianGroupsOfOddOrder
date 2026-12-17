@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "02cc9fb1c91b02c892b1ac434d9fa4fff9743543be9deda2480cd9a0e065850a",
-      "source": {
-        "revision": "5161a0e1f9d31e55d3c0c2f8a323c65c92b24ba0",
-        "path": "README.md",
-        "sha256": "8da800f2950a3bf3820dad20e1f0a179da13e2971ca4c0350389dafd130f2aae",
-        "authors": [
-          "D. MacHale"
-        ],
-        "locator": "Formal Conjectures, Kourovka 20.51, question at lines 33 to 34 and declaration at lines 37 to 40",
-        "prior_credit": "D. MacHale posed the question. The Formal Conjectures authors supplied a Lean statement. The math-research project of SohaibAli9 reports a computer-assisted positive answer in five ranges and provides Lean proofs for two restricted ranges."
-      },
       "reading": {
         "en": {
           "statement": "For every odd integer $t>3$, does there exist a finite nonabelian group $G$ of odd order with exactly $t$ conjugacy classes?",
@@ -35,7 +23,43 @@
           "title": "每个大于三的奇数都能成为奇数阶非阿贝尔群的共轭类个数吗？",
           "value": "完整验证将说明，即使限定为奇数阶非阿贝尔群，每个大于三的奇数仍可成为群的共轭类个数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The least admissible count is five. The count three and all even counts are excluded. The one-element group and all abelian groups fail the noncommutation clause.",
+        "correspondence": {
+          "conclusion": "For every odd integer $t>3$, does there exist a finite nonabelian group $G$ of odd order with exactly $t$ conjugacy classes?",
+          "correspondence": "Every integer greater than three is positive, so quantifying over natural numbers gives the same range. The group and its multiplication are chosen inside the quantifier on the target count. The two oddness conditions refer separately to the target and to the group order. The equality counts all element classes.",
+          "definitions": "ConjClasses is the quotient of the elements by conjugacy. Nat.card counts that finite quotient. The existence of two elements whose products differ in opposite orders expresses noncommutativity.",
+          "hypotheses": "The group may depend on $t$. Count conjugacy classes of elements, including the identity class. Both $t$ and the order of $G$ must be odd.",
+          "reviewer": "site-review-ApGSFBYiVXzR_9Y4l0o1xaxdy3iN-H-s_jTTL6WocyA",
+          "scope": "The target is the full existence statement. The additional asymptotic order bound in the later proposed solution is outside the question.",
+          "source_statement": "Is it true that for every odd integer $t > 3$ there exists a finite non-abelian group $G$ of odd\norder with exactly $t$ conjugacy classes?"
+        },
+        "dependencies": "Mathlib group conjugacy classes, finite cardinalities and parity.",
+        "domains": "All odd natural numbers strictly above three and finite groups of odd order.",
+        "evidence": {
+          "audit_sha256": "85c413191ceb9678cba1e691368e04d0de529c677c47ba21a2ae60272de70164",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4458db999899f9274bbd2ce7a8526fa485a028167247f4d4602bd6a5d8049979"
+        },
+        "nonvacuity": "At five one may take the group of order twenty-one obtained by letting a cyclic group of order three act by multiplication by two on the cyclic group of order seven. The kernel gives three classes and each remaining coset is one class.",
+        "preparer": "site-publication-5161a0e1f9d31e55d3c0c2f8a323c65c92b24ba0",
+        "reviewer": "site-review-ApGSFBYiVXzR_9Y4l0o1xaxdy3iN-H-s_jTTL6WocyA",
+        "source_sha256": "8da800f2950a3bf3820dad20e1f0a179da13e2971ca4c0350389dafd130f2aae",
+        "target_digest": "02cc9fb1c91b02c892b1ac434d9fa4fff9743543be9deda2480cd9a0e065850a"
+      },
+      "source": {
+        "authors": [
+          "D. MacHale"
+        ],
+        "locator": "Formal Conjectures, Kourovka 20.51, question at lines 33 to 34 and declaration at lines 37 to 40",
+        "path": "README.md",
+        "prior_credit": "D. MacHale posed the question. The Formal Conjectures authors supplied a Lean statement. The math-research project of SohaibAli9 reports a computer-assisted positive answer in five ranges and provides Lean proofs for two restricted ranges.",
+        "revision": "5161a0e1f9d31e55d3c0c2f8a323c65c92b24ba0",
+        "sha256": "8da800f2950a3bf3820dad20e1f0a179da13e2971ca4c0350389dafd130f2aae"
+      },
+      "state": "ready",
+      "target_digest": "02cc9fb1c91b02c892b1ac434d9fa4fff9743543be9deda2480cd9a0e065850a"
     }
   }
 }
