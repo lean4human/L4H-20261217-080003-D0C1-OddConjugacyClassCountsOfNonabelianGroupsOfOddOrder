@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "every odd integer $t > 3$",
+      "id": "count",
+      "lean_fragment": "∀ t : ℕ, t > 3 → Odd t →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exists a finite non-abelian group $G$",
+      "id": "group",
+      "lean_fragment": "∃ (G : Type) (_ : Group G), Finite G ∧ (∃ a b : G, a * b ≠ b * a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "odd\norder",
+      "id": "order",
+      "lean_fragment": "Odd (Nat.card G)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "exactly $t$ conjugacy classes",
+      "id": "classes",
+      "lean_fragment": "Nat.card (ConjClasses G) = t",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-5161a0e1f9d31e55d3c0c2f8a323c65c92b24ba0",
+  "reading": {
+    "en": {
+      "contribution": "A full verification would show that every odd count above three occurs even when the group must have odd order and be nonabelian.",
+      "credit": "D. MacHale posed the question. The Formal Conjectures authors supplied a Lean statement. The math-research project of SohaibAli9 reports a computer-assisted positive answer in five ranges and provides Lean proofs for two restricted ranges.",
+      "motivation": "For an abelian group each element forms a class by itself. What counts are still possible if some elements must fail to commute?",
+      "statement": "For every odd integer $t>3$, does there exist a finite nonabelian group $G$ of odd order with exactly $t$ conjugacy classes?",
+      "title": "Can a nonabelian group of odd order have any prescribed odd number of conjugacy classes above three?"
+    },
+    "zh": {
+      "contribution": "完整验证将说明，即使限定为奇数阶非阿贝尔群，每个大于三的奇数仍可成为群的共轭类个数。",
+      "credit": "D. MacHale 提出原题，Formal Conjectures 作者给出 Lean 陈述。SohaibAli9 的 math-research 项目公布了分五段论证的计算机辅助肯定解答，并给出两个受限范围的 Lean 证明。",
+      "motivation": "在阿贝尔群中，每个元素都单独构成一个共轭类。若要求存在两个不交换的元素，还能实现哪些共轭类个数？",
+      "statement": "对每个大于 $3$ 的奇数 $t$，是否存在恰有 $t$ 个共轭类的奇数阶有限非阿贝尔群 $G$？",
+      "title": "每个大于三的奇数都能成为奇数阶非阿贝尔群的共轭类个数吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261217-080003-D0C1-OddConjugacyClassCountsOfNonabelianGroupsOfOddOrder",
+  "review_scope": {
+    "boundary_cases": "The least admissible count is five. The count three and all even counts are excluded. The one-element group and all abelian groups fail the noncommutation clause.",
+    "correspondence": {
+      "conclusion": "For every odd integer $t>3$, does there exist a finite nonabelian group $G$ of odd order with exactly $t$ conjugacy classes?",
+      "correspondence": "Every integer greater than three is positive, so quantifying over natural numbers gives the same range. The group and its multiplication are chosen inside the quantifier on the target count. The two oddness conditions refer separately to the target and to the group order. The equality counts all element classes.",
+      "definitions": "ConjClasses is the quotient of the elements by conjugacy. Nat.card counts that finite quotient. The existence of two elements whose products differ in opposite orders expresses noncommutativity.",
+      "hypotheses": "The group may depend on $t$. Count conjugacy classes of elements, including the identity class. Both $t$ and the order of $G$ must be odd.",
+      "reviewer": "site-review-ApGSFBYiVXzR_9Y4l0o1xaxdy3iN-H-s_jTTL6WocyA",
+      "scope": "The target is the full existence statement. The additional asymptotic order bound in the later proposed solution is outside the question.",
+      "source_statement": "Is it true that for every odd integer $t > 3$ there exists a finite non-abelian group $G$ of odd\norder with exactly $t$ conjugacy classes?"
+    },
+    "dependencies": "Mathlib group conjugacy classes, finite cardinalities and parity.",
+    "domains": "All odd natural numbers strictly above three and finite groups of odd order.",
+    "nonvacuity": "At five one may take the group of order twenty-one obtained by letting a cyclic group of order three act by multiplication by two on the cyclic group of order seven. The kernel gives three classes and each remaining coset is one class.",
+    "preparer": "site-publication-5161a0e1f9d31e55d3c0c2f8a323c65c92b24ba0",
+    "reviewer": "site-review-ApGSFBYiVXzR_9Y4l0o1xaxdy3iN-H-s_jTTL6WocyA",
+    "source_sha256": "8da800f2950a3bf3820dad20e1f0a179da13e2971ca4c0350389dafd130f2aae",
+    "target_digest": "02cc9fb1c91b02c892b1ac434d9fa4fff9743543be9deda2480cd9a0e065850a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "D. MacHale"
+    ],
+    "locator": "Formal Conjectures, Kourovka 20.51, question at lines 33 to 34 and declaration at lines 37 to 40",
+    "path": "README.md",
+    "prior_credit": "D. MacHale posed the question. The Formal Conjectures authors supplied a Lean statement. The math-research project of SohaibAli9 reports a computer-assisted positive answer in five ranges and provides Lean proofs for two restricted ranges.",
+    "revision": "5161a0e1f9d31e55d3c0c2f8a323c65c92b24ba0",
+    "sha256": "8da800f2950a3bf3820dad20e1f0a179da13e2971ca4c0350389dafd130f2aae"
+  },
+  "source_digest": "8da800f2950a3bf3820dad20e1f0a179da13e2971ca4c0350389dafd130f2aae",
+  "sources": {
+    "README.md": {
+      "sha256": "8da800f2950a3bf3820dad20e1f0a179da13e2971ca4c0350389dafd130f2aae"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Group.Conj\nimport Mathlib.Algebra.Ring.Parity\nimport Mathlib.SetTheory.Cardinal.Finite\n\ndef wishpool_target_prop : Prop :=\n  ∀ t : ℕ, t > 3 → Odd t →\n    ∃ (G : Type) (_ : Group G), Finite G ∧ (∃ a b : G, a * b ≠ b * a) ∧\n      Odd (Nat.card G) ∧ Nat.card (ConjClasses G) = t",
+    "state": "preparing",
+    "target_digest": "02cc9fb1c91b02c892b1ac434d9fa4fff9743543be9deda2480cd9a0e065850a"
+  },
+  "target_id": "proposition"
+}

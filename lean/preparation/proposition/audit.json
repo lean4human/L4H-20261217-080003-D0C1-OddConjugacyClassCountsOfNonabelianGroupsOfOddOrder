@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "最小合法值是五，严格不等号排除了三。",
+      "clause": "count",
+      "conclusion": "目标类数由外层量词指定，群可随之改变。",
+      "definitions": "自然数上的奇性与严格大于三合起来覆盖题述整数。",
+      "dependencies": "正整数范围允许直接使用自然数的奇偶谓词。",
+      "hypotheses": "不允许偶数或小于等于三的目标值。",
+      "nonvacuity": "五对应七阶循环群与三阶循环群的非平凡半直积。",
+      "quantifiers": "任取大于三的奇数，要求为每个值给出见证群。",
+      "scope_and_credit": "原题要求所有奇数目标，有限验证不能独自涵盖尾部。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "平凡群及所有循环群均无法提供不交换元素。",
+      "clause": "group",
+      "conclusion": "存在有限非交换见证群，结论不要求构造唯一。",
+      "definitions": "有限性作用于群的底层类型，乘积不交换表达非阿贝尔性。",
+      "dependencies": "通过明确的不交换见证避免额外的可判定交换性假设。",
+      "hypotheses": "至少一对元素不能交换，不要求所有不同元素均不交换。",
+      "nonvacuity": "七阶群上取乘二的三阶自同构，得到非交换的半直积。",
+      "quantifiers": "在每个指定类数之后选群及群结构，再选两个不交换的元素。",
+      "scope_and_credit": "原题和所引书面构造都要求非阿贝尔群，没有限制其同构类型。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "二阶群不满足阶的奇性且为交换群。",
+      "clause": "order",
+      "conclusion": "所得见证群的阶为奇数，不要求等于给定类数。",
+      "definitions": "有限群的底层类型基数就是群阶。",
+      "dependencies": "由有限性保证自然数基数反映真实元素数。",
+      "hypotheses": "群阶的奇性独立于共轭类数的奇性，两条条件都保留。",
+      "nonvacuity": "阶为二十一的非平凡半直积同时满足有限性和奇性。",
+      "quantifiers": "群的奇数阶条件作用于同一个存在见证。",
+      "scope_and_credit": "预印本中额外的群阶增长估计没有加入原题要求。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单位元单独成类，哪怕它不参与任何非平凡轨道。",
+      "clause": "classes",
+      "conclusion": "要求基数精确等于指定奇数，并非只给上界。",
+      "definitions": "共轭类类型按群内共轭关系取商，包含单位元所在类。",
+      "dependencies": "共轭类是有限类型的商，故其自然数基数就是类数。",
+      "hypotheses": "计数对象为元素的共轭类，未改成子群或自同构轨道。",
+      "nonvacuity": "二十一阶例子中核的非单位元分两类，核外分两类，加单位元共五类。",
+      "quantifiers": "指定值对整个群的全部元素共轭类精确计数。",
+      "scope_and_credit": "五段书面论证声称给出全部类数，两个受限的形式声明不能替代全称证明。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4458db999899f9274bbd2ce7a8526fa485a028167247f4d4602bd6a5d8049979",
+  "repository": "lean4human/L4H-20261217-080003-D0C1-OddConjugacyClassCountsOfNonabelianGroupsOfOddOrder",
+  "reviewer_operation": "site-review-ApGSFBYiVXzR_9Y4l0o1xaxdy3iN-H-s_jTTL6WocyA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "题注要求每个大于三的奇数都能作为某个有限非阿贝尔奇数阶群的共轭类个数。目标依次给出奇数参数、群结构、有限性、不交换见证和两个不同的基数条件，保留全部要求。原文件没有给出无条件的形式证明。",
+  "source_digest": "8da800f2950a3bf3820dad20e1f0a179da13e2971ca4c0350389dafd130f2aae",
+  "target_id": "proposition"
+}
