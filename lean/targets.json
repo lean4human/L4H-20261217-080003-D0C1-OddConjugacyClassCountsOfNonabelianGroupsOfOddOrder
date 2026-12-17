@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261217-080003-D0C1-OddConjugacyClassCountsOfNonabelianGroupsOfOddOrder",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "02cc9fb1c91b02c892b1ac434d9fa4fff9743543be9deda2480cd9a0e065850a",
+      "source": {
+        "revision": "5161a0e1f9d31e55d3c0c2f8a323c65c92b24ba0",
+        "path": "README.md",
+        "sha256": "8da800f2950a3bf3820dad20e1f0a179da13e2971ca4c0350389dafd130f2aae",
+        "authors": [
+          "D. MacHale"
+        ],
+        "locator": "Formal Conjectures, Kourovka 20.51, question at lines 33 to 34 and declaration at lines 37 to 40",
+        "prior_credit": "D. MacHale posed the question. The Formal Conjectures authors supplied a Lean statement. The math-research project of SohaibAli9 reports a computer-assisted positive answer in five ranges and provides Lean proofs for two restricted ranges."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every odd integer $t>3$, does there exist a finite nonabelian group $G$ of odd order with exactly $t$ conjugacy classes?",
+          "title": "Can a nonabelian group of odd order have any prescribed odd number of conjugacy classes above three?",
+          "value": "A full verification would show that every odd count above three occurs even when the group must have odd order and be nonabelian."
+        },
+        "zh": {
+          "statement": "对每个大于 $3$ 的奇数 $t$，是否存在恰有 $t$ 个共轭类的奇数阶有限非阿贝尔群 $G$？",
+          "title": "每个大于三的奇数都能成为奇数阶非阿贝尔群的共轭类个数吗？",
+          "value": "完整验证将说明，即使限定为奇数阶非阿贝尔群，每个大于三的奇数仍可成为群的共轭类个数。"
+        }
+      }
+    }
+  }
 }
