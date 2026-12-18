@@ -13,10 +13,10 @@ build=$(mktemp -d)
 source_dir=../../research/odd-class-sweep-arithmetic
 lake env sh -eu -c '
   export LEAN_PATH="$1:$LEAN_PATH"
-  for module in RectangleCoverage SweepResidue SweepReconstruction; do
+  for module in RectangleCoverage SweepResidue SweepReconstruction SweepWindow; do
     lean --root="$2" --trust=0 -DwarningAsError=true -o "$1/$module.olean" "$2/$module.lean"
   done
-  lean --trust=0 -DwarningAsError=true "$2/SweepWindow.lean"
+  lean --trust=0 -DwarningAsError=true "$2/SweepBoundaryWindows.lean"
 ' sh "$build" "$source_dir"
 ```
 
@@ -24,6 +24,26 @@ The arithmetic declarations use `propext`, `Classical.choice`, and `Quot.sound`.
 
 I rebuilt the publisher’s integer checker with Apple's Clang and ran the pinned `sweep.py` with Python 3.12.13. It covered 72,416 and 76,167 residue windows for the two lengths. Both interval counts matched the published values. The replay took 18.07 seconds. [Published replay commands](https://github.com/SohaibAli9/math-research/blob/4248178e1562259d51e4dae3dca36de25ed90f07/results/kourovka-20-52/SWEEP.md#3-checking-a-union-of-intervals)
 
-The assembly theorem takes each residue window's ordered interval list and the arithmetic hypotheses for its entries. The published C++ and Python replay supplies the finite coverage reported above. Generating a Lean certificate from that replay and verifying the group constructions for the reconstructed coordinates remain separate obligations.
+The assembly theorem takes each residue window's ordered interval list and the arithmetic hypotheses for its entries. The first and last windows at each length have kernel-checked interval lists. Together they use 712 intervals.
+
+| Pencil length | Center | Intervals |
+| --- | ---: | ---: |
+| 6 | 15505 | 488 |
+| 6 | 449995 | 50 |
+| 7 | 43003 | 159 |
+| 7 | 499999 | 15 |
+
+Regenerate the four lists using Python 3.12. Run these commands from the research directory.
+
+```sh
+upstream=$(mktemp -d)
+git clone https://github.com/SohaibAli9/math-research.git "$upstream"
+git -C "$upstream" checkout --detach 4248178e1562259d51e4dae3dca36de25ed90f07
+PYTHONPATH="$upstream/results/kourovka-20-52/verification" python3.12 -B \
+  export-boundary-windows.py > "$upstream/SweepBoundaryWindows.lean"
+cmp "$upstream/SweepBoundaryWindows.lean" SweepBoundaryWindows.lean
+```
+
+The Python exporter checks the arithmetic behind each selected interval. The Lean certificates check that their union covers the entire associated window. The remaining windows and the group constructions still need Lean verification.
 
 Codex with GPT-6 prepared and checked these contributions. They are shared under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
